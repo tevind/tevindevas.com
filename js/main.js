@@ -6,6 +6,14 @@
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  // ---------- Image fade-in (images inside .media) ----------
+  document.documentElement.classList.add("fade");
+  const markLoaded = (img) => img.classList.add("is-loaded");
+  document.addEventListener("load", (e) => { if (e.target.tagName === "IMG") markLoaded(e.target); }, true);
+  const sweepLoaded = () => $$(".media img").forEach((img) => { if (img.complete && img.naturalWidth) markLoaded(img); });
+  // Safety net: never leave an image hidden if a load event was missed.
+  setTimeout(() => $$(".media img").forEach(markLoaded), 2500);
+
   // ---------- Nav: mark current page + mobile toggle ----------
   const page = document.body.dataset.page;
   $$("[data-nav]").forEach((a) => {
@@ -20,7 +28,13 @@
       toggle.setAttribute("aria-expanded", String(!open));
       links.classList.toggle("is-open", !open);
     });
+    $$("a", links).forEach((a) => a.addEventListener("click", () => {
+      toggle.setAttribute("aria-expanded", "false");
+      links.classList.remove("is-open");
+    }));
   }
+
+  sweepLoaded();
 
   // Everything below needs the data file (projects + hobbies pages)
   if (typeof PROJECTS === "undefined") return;
@@ -31,46 +45,31 @@
   // ---------- Featured projects ----------
   const featured = $("#featured");
   if (featured) {
-    PROJECTS.filter((p) => p.featured).forEach((p) => {
-      const el = document.createElement("article");
-      el.className = "feature";
-      el.id = p.id;
-      el.innerHTML = `
-        <button class="feature__media" data-open="${p.id}" aria-label="Open ${esc(p.title)}">
+    featured.innerHTML = PROJECTS.filter((p) => p.featured).map((p) => `
+      <button class="feature" id="${p.id}" data-open="${p.id}">
+        <div class="feature__media media">
           ${p.images[0] ? `<img loading="lazy" src="${src(p.images[0])}" alt="${esc(p.title)}">` : ""}
-        </button>
-        <div class="feature__body">
-          <p class="meta">${TYPE_LABEL[p.type]}</p>
-          <h3>${esc(p.title)}</h3>
-          <p>${esc(p.summary)}</p>
-          ${p.stats ? `<dl class="stats">${p.stats.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
-          <button class="link-arrow" data-open="${p.id}">Read more</button>
-        </div>`;
-      featured.appendChild(el);
-    });
+        </div>
+        <p class="meta">${TYPE_LABEL[p.type]}</p>
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.summary)}</p>
+      </button>`).join("");
   }
 
   // ---------- Project grid + filters ----------
   const grid = $("#project-grid");
   if (grid) {
     const rest = PROJECTS.filter((p) => !p.featured);
-    rest.forEach((p) => {
-      const el = document.createElement("button");
-      el.className = "card";
-      el.id = p.id;
-      el.dataset.type = p.type;
-      el.dataset.open = p.id;
-      el.innerHTML = `
-        <div class="card__media">
-          ${p.images[0] ? `<img loading="lazy" src="${src(p.images[0])}" alt="">` : `<div class="card__placeholder" aria-hidden="true"><span>NO IMAGE</span></div>`}
+    grid.innerHTML = rest.map((p) => `
+      <button class="card" id="${p.id}" data-type="${p.type}" data-open="${p.id}">
+        <div class="card__media media">
+          ${p.images[0] ? `<img loading="lazy" src="${src(p.images[0])}" alt="">` : `<div class="card__placeholder" aria-hidden="true">No photos yet</div>`}
         </div>
         <div class="card__body">
-          <p class="meta">${TYPE_LABEL[p.type]}${p.wip ? ' · <span class="wip">In progress</span>' : ""}</p>
           <h3>${esc(p.title)}</h3>
-          <p>${esc(p.summary)}</p>
-        </div>`;
-      grid.appendChild(el);
-    });
+          <p class="meta">${TYPE_LABEL[p.type]}${p.wip ? ' · <span class="wip">In progress</span>' : ""}</p>
+        </div>
+      </button>`).join("");
 
     const chips = $$(".chip");
     chips.forEach((c) => {
@@ -92,6 +91,8 @@
     if (!p || !modal) return;
     $("#modal-title").textContent = p.title;
     $("#modal-meta").innerHTML = `${TYPE_LABEL[p.type]}${p.wip ? " · In progress" : ""}${p.tools ? " · " + p.tools.map(esc).join(" · ") : ""}`;
+    const stats = $("#modal-stats");
+    if (stats) stats.innerHTML = (p.stats || []).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
     $("#modal-points").innerHTML = [p.summary, ...p.points].map((t) => `<li>${esc(t)}</li>`).join("");
     const media = $("#modal-media");
     media.innerHTML = p.images
@@ -116,19 +117,35 @@
     }
   }
 
-  // ---------- Gallery ----------
+  // ---------- Gallery: row-first masonry ----------
+  // Each image goes into the currently shortest column, so GALLERY order reads left-to-right.
   const gallery = $("#gallery");
   if (gallery && typeof GALLERY !== "undefined") {
-    gallery.innerHTML = GALLERY.map((it) => {
-      const alt = it.alt || it.caption || "";
-      return `
-        <figure class="photo">
-          <button class="photo__btn" data-full="${src(it.src)}" data-caption="${esc(it.caption || "")}">
-            <img loading="lazy" src="${src(it.src)}" alt="${esc(alt)}">
-          </button>
-          ${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ""}
-        </figure>`;
-    }).join("");
+    const colsFor = () => (window.innerWidth >= 900 ? 3 : 2);
+    let current = 0;
+    const render = () => {
+      const n = colsFor();
+      if (n === current) return;
+      current = n;
+      const cols = Array.from({ length: n }, () => ({ h: 0, html: [] }));
+      GALLERY.forEach((it) => {
+        const col = cols.reduce((a, b) => (b.h < a.h ? b : a));
+        col.h += 1 / (it.r || 1.4);
+        const alt = it.alt || it.caption || "";
+        col.html.push(`
+          <figure class="photo">
+            <button class="photo__btn media" data-full="${src(it.src)}" data-caption="${esc(it.caption || "")}"
+                    style="aspect-ratio:${it.r || "auto"}">
+              <img loading="lazy" src="${src(it.src)}" alt="${esc(alt)}">
+            </button>
+            ${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ""}
+          </figure>`);
+      });
+      gallery.innerHTML = cols.map((c) => `<div class="gallery__col">${c.html.join("")}</div>`).join("");
+      sweepLoaded();
+    };
+    render();
+    window.addEventListener("resize", render);
   }
 
   // ---------- Lightbox ----------
@@ -154,11 +171,9 @@
   });
 
   // Hide gallery/thumb images that fail to load
-  document.addEventListener(
-    "error",
-    (e) => {
-      if (e.target.tagName === "IMG") e.target.closest(".photo, .thumb")?.remove();
-    },
-    true
-  );
+  document.addEventListener("error", (e) => {
+    if (e.target.tagName === "IMG") e.target.closest(".photo, .thumb")?.remove();
+  }, true);
+
+  sweepLoaded();
 })();

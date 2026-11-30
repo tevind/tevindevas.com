@@ -246,26 +246,28 @@ const PROJECTS = [
   },
 ];
 
-// Hobbies page: one gallery, shown in this order.
-// `caption` shows under the image and in the lightbox; `alt` is for screen readers only.
+// Hobbies page: one gallery. The order is curated to mix subjects; images are laid out
+// left-to-right, each going into the shortest column, so this order reads row by row.
+// `r` = width / height (used to balance the columns before images load).
+// `caption` shows in the lightbox; `alt` is for screen readers.
 const GALLERY = [
-  { src: "photos/jt_dawn_tree_boulder.webp", caption: "Star trails, Joshua Tree" },
-  { src: "photos/orion_nebula.webp", caption: "Orion Nebula (M42)" },
-  { src: "photos/pleiades.webp", caption: "Pleiades (M45)" },
-  { src: "photos/orion_flame_horsehead.webp", caption: "Flame and Horsehead nebulae" },
-  { src: "photos/andromeda.webp", caption: "Andromeda Galaxy (M31)" },
-  { src: "2024/11/IMG_2231_pipp_lapl5_ap16623-0111-1920x1920.webp", caption: "The Moon" },
-  { src: "photos/milky_way_landscape.webp", caption: "Milky Way" },
-  { src: "photos/dsc08467.webp", caption: "Desert sunset" },
-  { src: "photos/telescope.webp", caption: "Radio telescope at golden hour" },
-  { src: "photos/curlew.webp", caption: "Curlew on the beach" },
-  { src: "photos/coast.webp", caption: "Coastline" },
-  { src: "2021/08/IMG_2831-01.webp", alt: "Toronto skyline at sunset with a tall ship" },
-  { src: "2024/12/IMG_2457-21-1920x2560.webp", alt: "Pencil drawing of an elephant" },
-  { src: "2021/05/20191016_214824-02-01.webp", alt: "Pencil drawing of a lion" },
-  { src: "2021/08/IMG_2984-01.webp", alt: "Toronto skyline at night" },
-  { src: "2022/03/BradyDrawing-1.webp", alt: "Pencil drawing of a quarterback" },
-  { src: "2021/05/DSC_0241-01.webp", alt: "Pencil drawing of a running zebra" },
-  { src: "2024/11/26868602_209540719602960_8214257290132324352_n.webp", alt: "Pencil drawing of a face in shadow" },
-  { src: "2021/05/crop2.webp", alt: "Three framed drawings on a wall" },
+  { src: "photos/jt_dawn_tree_boulder.webp", r: 1.529, caption: "Star trails, Joshua Tree" },
+  { src: "photos/milky_way_landscape.webp", r: 1.504, caption: "Milky Way" },
+  { src: "2021/05/20191016_214824-02-01.webp", r: 0.75, alt: "Pencil drawing of a lion" },
+  { src: "2024/11/26868602_209540719602960_8214257290132324352_n.webp", r: 0.8, alt: "Pencil drawing of a face in shadow" },
+  { src: "photos/telescope.webp", r: 1.333, caption: "Radio telescope at golden hour" },
+  { src: "photos/pleiades.webp", r: 0.748, caption: "Pleiades (M45)" },
+  { src: "2021/05/DSC_0241-01.webp", r: 1.4, alt: "Pencil drawing of a running zebra" },
+  { src: "2021/08/IMG_2984-01.webp", r: 1.5, caption: "Toronto at night" },
+  { src: "2024/11/IMG_2231_pipp_lapl5_ap16623-0111-1920x1920.webp", r: 1, caption: "The Moon" },
+  { src: "2024/12/IMG_2457-21-1920x2560.webp", r: 0.75, alt: "Pencil drawing of an elephant" },
+  { src: "2022/03/BradyDrawing-1.webp", r: 0.739, alt: "Pencil drawing of a quarterback" },
+  { src: "photos/coast.webp", r: 1.333, caption: "Coastline" },
+  { src: "photos/andromeda.webp", r: 1.271, caption: "Andromeda Galaxy (M31)" },
+  { src: "photos/orion_nebula.webp", r: 1.031, caption: "Orion Nebula (M42)" },
+  { src: "2021/08/IMG_2831-01.webp", r: 1.5, caption: "Toronto at sunset" },
+  { src: "photos/curlew.webp", r: 1.333, caption: "Curlew on the beach" },
+  { src: "2021/05/crop2.webp", r: 1.772, alt: "Three framed drawings on a wall" },
+  { src: "photos/dsc08467.webp", r: 1.5, caption: "Desert sunset" },
+  { src: "photos/orion_flame_horsehead.webp", r: 1.398, caption: "Flame and Horsehead nebulae" },
 ];
