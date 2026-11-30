@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects — Tevin Devasagayam</title>
+  <meta name="description" content="Engineering projects by Tevin Devasagayam: a haptic feedback device, an electric personal aircraft, a datacenter coldplate, a star tracker and more.">
+  <meta property="og:title" content="Tevin Devasagayam — Projects">
+  <meta property="og:description" content="Haptics, electric aircraft, thermal design, and a lot of garage builds.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.tevindevas.com/projects/">
+  <meta property="og:image" content="https://www.tevindevas.com/assets/img/2021/05/master_shell_III_2019-Jul-24_08-36-13PM-000_CustomizedView4806407751_png.webp">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="projects">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a class="nav__brand" href="/" aria-label="Tevin Devasagayam, home">
+        <span class="mono-badge">TD</span>
+        <span class="nav__name">Tevin Devasagayam</span>
+      </a>
+      <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+      <nav id="nav-links" class="nav__links" aria-label="Primary">
+        <a href="/work/" data-nav="work">Work</a>
+        <a href="/projects/" data-nav="projects">Projects</a>
+        <a href="/hobbies/" data-nav="hobbies">Hobbies</a>
+        <a href="mailto:tevind98@gmail.com" class="nav__cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-head">
+      <div class="wrap">
+        <p class="section__num">02 / Projects</p>
+        <h1>Things I've designed and built</h1>
+        <p class="lede">These come from school, design teams and my own garage. Click any project for photos and details.</p>
+      </div>
+    </header>
+
+    <section class="section section--alt" id="projects">
+      <div class="wrap">
+        <div class="featured" id="featured"></div>
+
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="chip is-active" data-filter="all">All <span class="count"></span></button>
+          <button class="chip" data-filter="A">Academic <span class="count"></span></button>
+          <button class="chip" data-filter="E">Team / Competition <span class="count"></span></button>
+          <button class="chip" data-filter="P">Personal <span class="count"></span></button>
+        </div>
+
+        <div class="grid" id="project-grid"></div>
+      </div>
+    </section>
+
+    <nav class="next" aria-label="More of the site">
+      <div class="wrap next__inner">
+        <p class="section__num">Keep exploring</p>
+        <div class="next__links">
+          <a href="/work/"><span>01 / Work</span>Experience, skills &amp; education →</a>
+          <a href="/hobbies/"><span>03 / Hobbies</span>Outside of work →</a>
+        </div>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>© <span id="year">2026</span> Tevin Devasagayam</span>
+      <a href="mailto:tevind98@gmail.com">tevind98@gmail.com</a>
+    </div>
+  </footer>
+
+  <dialog class="modal" id="project-modal" aria-labelledby="modal-title">
+    <div class="modal__inner">
+      <button class="modal__close" aria-label="Close">×</button>
+      <div class="modal__media" id="modal-media"></div>
+      <div class="modal__body">
+        <p class="modal__meta" id="modal-meta"></p>
+        <h3 id="modal-title"></h3>
+        <ul id="modal-points"></ul>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="lightbox" id="lightbox">
+    <button class="modal__close" aria-label="Close">×</button>
+    <img alt="" id="lightbox-img">
+  </dialog>
+
+  <script src="/js/projects.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>
