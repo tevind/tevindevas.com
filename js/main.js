@@ -6,6 +6,14 @@
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  // ---------- Email: assembled at runtime so the address isn't in the page source ----------
+  $$("[data-m]").forEach((a) => {
+    const [d, u] = a.dataset.m.split("|").map((s) => [...s].reverse().join(""));
+    const addr = u + "@" + d;
+    a.href = "mailto:" + addr;
+    if (a.hasAttribute("data-m-show")) a.textContent = addr;
+  });
+
   // ---------- Image fade-in (images inside .media) ----------
   document.documentElement.classList.add("fade");
   const markLoaded = (img) => img.classList.add("is-loaded");
