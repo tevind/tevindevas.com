@@ -254,6 +254,7 @@ const GALLERY = [
   { src: "photos/pleiades.webp", caption: "Pleiades (M45)" },
   { src: "photos/orion_flame_horsehead.webp", caption: "Flame and Horsehead nebulae" },
   { src: "photos/andromeda.webp", caption: "Andromeda Galaxy (M31)" },
+  { src: "2024/11/IMG_2231_pipp_lapl5_ap16623-0111-1920x1920.webp", caption: "The Moon" },
   { src: "photos/milky_way_landscape.webp", caption: "Milky Way" },
   { src: "photos/dsc08467.webp", caption: "Desert sunset" },
   { src: "2021/08/IMG_2831-01.webp", alt: "Toronto skyline at sunset with a tall ship" },
