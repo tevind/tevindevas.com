@@ -1,5 +1,6 @@
 .claude/
 _wordpress-backup/
+_screens/
 # full-size originals and private documents dropped in the root
 /*.png
 /*.jpg
