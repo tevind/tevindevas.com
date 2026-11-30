@@ -6,7 +6,7 @@ Static personal site. It has no build step and no framework. It's plain HTML, CS
 index.html            home: intro + links to the three sections      → tevindevas.com/
 work/index.html       experience, toolbox, education                  → /work/      (LinkedIn)
 projects/index.html   project portfolio (rendered from js/projects.js) → /projects/  (LinkedIn)
-hobbies/index.html    photo gallery (rendered from js/projects.js)    → /hobbies/   (Instagram)
+hobbies/index.html    hobbies gallery (GALLERY in js/projects.js)       → /hobbies/  (Instagram)
 front-page/…          redirects from the old WordPress URLs
 css/style.css         blueprint theme (light + dark follow the visitor's OS setting)
 js/projects.js        project list and gallery: edit this to add or change projects
@@ -33,8 +33,11 @@ Add an entry to `PROJECTS` in `js/projects.js`. Set `featured: true` to show it 
 
 ## Images
 
-All images live in `assets/img/`, converted to WebP and resized to a maximum of 1600 px (about 6 MB in total, down from 159 MB).
+All images live in `assets/img/`, converted to WebP and resized (max 1600 px for project images, 2400 px for photos in `assets/img/photos/`).
 To add one, put it in that folder and reference its path relative to `assets/img/` in `js/projects.js`.
+
+Full-size originals (`.png`, `.jpg`) and documents (`.docx`, `.pdf`) placed in the site root are git-ignored, so they never get published.
+Your résumé lives there too and stays private.
 
 ## Deploying (example: GitHub Pages)
 

@@ -25,20 +25,19 @@
   // Everything below needs the data file (projects + hobbies pages)
   if (typeof PROJECTS === "undefined") return;
 
-  const TYPE_LABEL = { A: "Academic", E: "Team / Competition", P: "Personal" };
+  const TYPE_LABEL = { A: "Academic", E: "Team & research", P: "Personal" };
   const src = (p) => (/^https?:|^\//.test(p) ? p : IMG + p);
 
   // ---------- Featured projects ----------
   const featured = $("#featured");
   if (featured) {
-    PROJECTS.filter((p) => p.featured).forEach((p, i) => {
+    PROJECTS.filter((p) => p.featured).forEach((p) => {
       const el = document.createElement("article");
       el.className = "feature";
       el.id = p.id;
       el.innerHTML = `
         <button class="feature__media" data-open="${p.id}" aria-label="Open ${esc(p.title)}">
           ${p.images[0] ? `<img loading="lazy" src="${src(p.images[0])}" alt="${esc(p.title)}">` : ""}
-          <span class="feature__idx">F-${String(i + 1).padStart(2, "0")}</span>
         </button>
         <div class="feature__body">
           <p class="meta">${TYPE_LABEL[p.type]}</p>
@@ -120,24 +119,29 @@
   // ---------- Gallery ----------
   const gallery = $("#gallery");
   if (gallery && typeof GALLERY !== "undefined") {
-    GALLERY.forEach((g) => {
-      const b = document.createElement("button");
-      b.className = "gallery__item";
-      b.dataset.full = src(g.src);
-      b.innerHTML = `<img loading="lazy" src="${src(g.src)}" alt="${esc(g.alt)}">`;
-      gallery.appendChild(b);
-    });
+    gallery.innerHTML = GALLERY.map((it) => {
+      const alt = it.alt || it.caption || "";
+      return `
+        <figure class="photo">
+          <button class="photo__btn" data-full="${src(it.src)}" data-caption="${esc(it.caption || "")}">
+            <img loading="lazy" src="${src(it.src)}" alt="${esc(alt)}">
+          </button>
+          ${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ""}
+        </figure>`;
+    }).join("");
   }
 
   // ---------- Lightbox ----------
   const lightbox = $("#lightbox");
   if (lightbox) {
     const lbImg = $("#lightbox-img");
+    const lbCap = $("#lightbox-cap");
     document.addEventListener("click", (e) => {
       const t = e.target.closest("[data-full]");
       if (!t) return;
       lbImg.src = t.dataset.full;
       lbImg.alt = $("img", t)?.alt || "";
+      if (lbCap) lbCap.textContent = t.dataset.caption || "";
       lightbox.showModal();
     });
   }
@@ -153,7 +157,7 @@
   document.addEventListener(
     "error",
     (e) => {
-      if (e.target.tagName === "IMG") e.target.closest(".gallery__item, .thumb")?.remove();
+      if (e.target.tagName === "IMG") e.target.closest(".photo, .thumb")?.remove();
     },
     true
   );

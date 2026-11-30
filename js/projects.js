@@ -4,7 +4,7 @@
 // To add a new image: drop it in assets/img/ and reference it relative to that folder.
 const IMG = "/assets/img/";
 
-// type: A = Academic, E = Team / Competition, P = Personal
+// type: A = Academic, E = Team & research, P = Personal
 const PROJECTS = [
   {
     id: "p-haptic",
@@ -14,9 +14,10 @@ const PROJECTS = [
     summary: "A force-feedback controller for VR with 30 N of output and sub-millimetre resolution.",
     stats: [["Max force", "30 N"], ["Resolution", "< 1 mm"], ["Workspace", "0.32 m³"]],
     points: [
-      "Started as a three-month capstone. My advisor recommended continuing it, so I kept developing it as a research assistant from summer 2021.",
-      "Built a 400+ part SolidWorks assembly, then redesigned it for low cost and easier manufacturing.",
-      "Wrote closed-loop field-oriented motor control, kinematics and a physics engine that simulates force, friction, weight and inertia.",
+      "Began as a three-month capstone and continued as a research assistant at Toronto Metropolitan University, 2021–2023.",
+      "Designed and assembled a 400+ component robot in one month, then redesigned it with DFMA principles for cost and manufacturability.",
+      "Engineered zero-backlash, power-dense capstan actuators for precise force feedback.",
+      "Wrote the control software: closed-loop field-oriented motor control, forward and inverse kinematics, and a physics model for force, friction, weight and inertia.",
     ],
     tools: ["SolidWorks", "C++", "C#", "BLDC / FOC", "CNC"],
     images: ["2023/03/IMG_0235.webp", "2021/05/25.webp", "2021/05/19.webp", "2025/01/Screenshot_20230122_105836-png.webp"],
@@ -26,13 +27,12 @@ const PROJECTS = [
     title: "Helium Aero",
     type: "E",
     featured: true,
-    summary: "A compact, semi-autonomous, all-electric personal aerial vehicle.",
-    stats: [["Role", "Chief technical lead"], ["Team", "40+"], ["Layout", "Dodeca-hexacopter"]],
+    summary: "A compact, semi-autonomous, all-electric personal flying vehicle, built by a student design team.",
+    stats: [["Role", "Chief engineering lead"], ["Team", "30 members"], ["Years", "2018–2021"]],
     points: [
-      "Was chief technical lead and product architect for a team of more than 40.",
-      "The vehicle is all-electric with redundant systems, an in-house battery pack and a carbon composite structure.",
+      "Directed a 30-member team and oversaw propulsion, power distribution and composite structural design across sub-teams.",
+      "The vehicle is an all-electric dodeca-hexacopter with redundant systems, an in-house battery pack and a carbon composite structure.",
       "We built and tested half-scale and quarter-scale prototypes and finished a full-scale manufacturing pathfinder.",
-      "Intended uses include agriculture, logistics and first response.",
     ],
     tools: ["Composites", "Battery design", "System architecture"],
     images: [
@@ -65,14 +65,27 @@ const PROJECTS = [
     title: "Star Tracker for Astrophotography",
     type: "P",
     featured: true,
-    summary: "A camera mount that cancels Earth's rotation for long-exposure shots of the night sky.",
-    stats: [["Reduction", "3600 : 1"], ["Drive", "28BYJ-48 stepper"], ["Brain", "Arduino Nano"]],
+    summary: "A compact rotary camera mount that cancels Earth's rotation for long-exposure astrophotography.",
+    stats: [["Reduction", "3600 : 1"], ["Accuracy", "Within 0.01%"], ["Cost", "90% below commercial"]],
     points: [
-      "Uses a two-stage worm gear reduction of 3600:1, driven by a small stepper motor and an Arduino Nano.",
-      "I've used it to photograph the Andromeda Galaxy and the Pleiades (M45).",
+      "A two-stage worm gear reduction of 3600:1, driven by a stepper motor and an Arduino Nano.",
+      "Positional accuracy within 0.01%, at about 90% lower cost than commercial trackers.",
+      "Built over winter 2019–2020. Early test shots included the Andromeda Galaxy and the Pleiades.",
     ],
     tools: ["Fusion 360", "3D printing", "Arduino"],
     images: ["2021/05/andromeda6.webp", "2021/05/Tracker-Left.webp", "2021/05/Traker-Right.webp", "2021/05/Tripod.webp"],
+  },
+  {
+    id: "p-co2-harvester",
+    title: "CO₂ Harvester",
+    type: "E",
+    summary: "A system to harvest potassium bicarbonate from KOH–CO₂ reactions, built at the Sinton Lab.",
+    points: [
+      "Designed during a summer 2024 internship at the University of Toronto's Sinton Lab, on a tight timeline.",
+      "Brought together components from several engineering disciplines into one working system.",
+    ],
+    tools: ["Mechanical design", "Prototyping"],
+    images: [],
   },
   {
     id: "p-songbook",
@@ -233,21 +246,22 @@ const PROJECTS = [
   },
 ];
 
-// Gallery for the "Off hours" section
+// Hobbies page: one gallery, shown in this order.
+// `caption` shows under the image and in the lightbox; `alt` is for screen readers only.
 const GALLERY = [
-  { src: "2024/11/pleiades-nebula-Large.webp", alt: "The Pleiades star cluster" },
-  { src: "2021/08/andromeda6-03.webp", alt: "The Andromeda Galaxy" },
-  { src: "2024/11/IMG_2231_pipp_lapl5_ap16623-0111-1920x1920.webp", alt: "Stacked astrophotograph" },
-  { src: "2024/11/image-Large.webp", alt: "" },
-  { src: "2021/08/IMG_2831-01.webp", alt: "" },
-  { src: "2024/12/IMG_2457-21-1920x2560.webp", alt: "" },
-  { src: "2021/08/IMG_2984-01.webp", alt: "" },
-  { src: "2021/05/20191016_214824-02-01.webp", alt: "" },
-  { src: "2022/03/BradyDrawing-1.webp", alt: "Drawing" },
-  { src: "2021/08/IMG_2927-01.webp", alt: "" },
-  { src: "2021/05/DSC_0241-01.webp", alt: "" },
-  { src: "2021/08/IMG_2903-03.webp", alt: "" },
-  { src: "2021/05/crop2.webp", alt: "" },
-  { src: "2024/11/26868602_209540719602960_8214257290132324352_n.webp", alt: "" },
-  { src: "2021/08/26866956_217663362142207_5055394777629982720_n.webp", alt: "" },
+  { src: "photos/jt_dawn_tree_boulder.webp", caption: "Star trails, Joshua Tree" },
+  { src: "photos/orion_nebula.webp", caption: "Orion Nebula (M42)" },
+  { src: "photos/pleiades.webp", caption: "Pleiades (M45)" },
+  { src: "photos/orion_flame_horsehead.webp", caption: "Flame and Horsehead nebulae" },
+  { src: "photos/andromeda.webp", caption: "Andromeda Galaxy (M31)" },
+  { src: "photos/milky_way_landscape.webp", caption: "Milky Way" },
+  { src: "photos/dsc08467.webp", caption: "Desert sunset" },
+  { src: "2021/08/IMG_2831-01.webp", alt: "Toronto skyline at sunset with a tall ship" },
+  { src: "2024/12/IMG_2457-21-1920x2560.webp", alt: "Pencil drawing of an elephant" },
+  { src: "2021/05/20191016_214824-02-01.webp", alt: "Pencil drawing of a lion" },
+  { src: "2021/08/IMG_2984-01.webp", alt: "Toronto skyline at night" },
+  { src: "2022/03/BradyDrawing-1.webp", alt: "Pencil drawing of a quarterback" },
+  { src: "2021/05/DSC_0241-01.webp", alt: "Pencil drawing of a running zebra" },
+  { src: "2024/11/26868602_209540719602960_8214257290132324352_n.webp", alt: "Pencil drawing of a face in shadow" },
+  { src: "2021/05/crop2.webp", alt: "Three framed drawings on a wall" },
 ];

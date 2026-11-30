@@ -1,4 +1,11 @@
 .claude/
 _wordpress-backup/
+# full-size originals and private documents dropped in the root
+/*.png
+/*.jpg
+/*.jpeg
+/*.tif
+/*.docx
+/*.pdf
 .DS_Store
 Thumbs.db

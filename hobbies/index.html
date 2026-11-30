@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hobbies — Tevin Devasagayam</title>
-  <meta name="description" content="Astrophotography, music and side builds by Tevin Devasagayam.">
+  <meta name="description" content="Astrophotography, landscapes and pencil drawings by Tevin Devasagayam.">
   <meta property="og:title" content="Tevin Devasagayam — Hobbies">
-  <meta property="og:description" content="Astrophotography with a home-built star tracker, music, and garage projects.">
+  <meta property="og:description" content="Astrophotography, landscapes and pencil drawings.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.tevindevas.com/hobbies/">
-  <meta property="og:image" content="https://www.tevindevas.com/assets/img/2024/11/pleiades-nebula-Large.webp">
+  <meta property="og:image" content="https://www.tevindevas.com/assets/img/photos/jt_dawn_tree_boulder.webp">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,7 +32,7 @@
         <a href="/work/" data-nav="work">Work</a>
         <a href="/projects/" data-nav="projects">Projects</a>
         <a href="/hobbies/" data-nav="hobbies">Hobbies</a>
-        <a href="mailto:tevind98@gmail.com" class="nav__cta">Contact</a>
+        <a href="/#contact" class="nav__cta">Contact</a>
       </nav>
     </div>
   </header>
@@ -40,9 +40,8 @@
   <main id="main">
     <header class="page-head">
       <div class="wrap">
-        <p class="section__num">03 / Hobbies</p>
-        <h1>Outside of work</h1>
-        <p class="lede">I do astrophotography with a <a href="/projects/#p-startracker">star tracker I built myself</a>. I also shoot city and skyline photography and do pencil drawings.</p>
+        <h1>Hobbies</h1>
+        <p class="lede">Some astrophotography and landscapes from trips, and a few pencil drawings.</p>
       </div>
     </header>
 
@@ -51,28 +50,21 @@
         <div class="gallery" id="gallery"></div>
       </div>
     </section>
-
-    <nav class="next" aria-label="More of the site">
-      <div class="wrap next__inner">
-        <p class="section__num">Keep exploring</p>
-        <div class="next__links">
-          <a href="/projects/"><span>02 / Projects</span>Things I've designed and built →</a>
-          <a href="/work/"><span>01 / Work</span>Experience, skills &amp; education →</a>
-        </div>
-      </div>
-    </nav>
   </main>
 
   <footer class="footer">
     <div class="wrap footer__inner">
       <span>© <span id="year">2026</span> Tevin Devasagayam</span>
-      <a href="mailto:tevind98@gmail.com">tevind98@gmail.com</a>
+      <span class="footer__links"><a href="/work/">Work</a><a href="/projects/">Projects</a><a href="https://www.linkedin.com/in/tevin-devasagayam" rel="me">LinkedIn</a></span>
     </div>
   </footer>
 
   <dialog class="lightbox" id="lightbox">
     <button class="modal__close" aria-label="Close">×</button>
-    <img alt="" id="lightbox-img">
+    <figure class="lightbox__fig">
+      <img alt="" id="lightbox-img">
+      <figcaption id="lightbox-cap"></figcaption>
+    </figure>
   </dialog>
 
   <script src="/js/projects.js"></script>
