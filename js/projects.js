@@ -9,6 +9,7 @@ const PROJECTS = [
   {
     id: "p-haptic",
     title: "3-DOF Haptic Feedback Device",
+    year: "2021–2023",
     type: "A",
     featured: true,
     summary: "A force-feedback controller for VR with 30 N of output and sub-millimetre resolution.",
@@ -25,6 +26,7 @@ const PROJECTS = [
   {
     id: "p-helium",
     title: "Helium Aero",
+    year: "2018–2021",
     type: "E",
     featured: true,
     summary: "A compact, semi-autonomous, all-electric personal flying vehicle, built by a student design team.",
@@ -43,10 +45,25 @@ const PROJECTS = [
     ],
   },
   {
-    id: "p-coldplate",
-    title: "Compute Center Coldplate",
+    id: "p-hovercraft",
+    title: "Hovercraft Design Challenge",
+    year: "2024",
     type: "A",
     featured: true,
+    summary: "A supercapacitor-powered hovercraft built for a timed 20 ft design challenge.",
+    stats: [["Course", "20 ft"], ["Best run", "2 s"], ["Bus voltage", "16 V"]],
+    points: [
+      "Batteries charge a supercapacitor array, and the output is boosted to 16 V for launch.",
+      "Fastest run was 2 s (median 6 s). The chassis is modular.",
+    ],
+    tools: ["Power electronics", "Rapid prototyping"],
+    images: ["2025/01/IMG_1318-1920x1440.webp", "2024/04/Screenshot-2024-04-22-132735.webp", "2025/01/IMG_1330-1920x1440.webp"],
+  },
+  {
+    id: "p-coldplate",
+    title: "Compute Center Coldplate",
+    year: "2023",
+    type: "A",
     summary: "A water-cooled coldplate for datacenter GPUs, iterated with CFD.",
     stats: [["Domain", "Thermal"], ["Method", "CFD"], ["Trade-off", "ΔP · cost · ΔT"]],
     points: [
@@ -63,6 +80,7 @@ const PROJECTS = [
   {
     id: "p-startracker",
     title: "Star Tracker for Astrophotography",
+    year: "2019–2020",
     type: "P",
     featured: true,
     summary: "A compact rotary camera mount that cancels Earth's rotation for long-exposure astrophotography.",
@@ -78,6 +96,7 @@ const PROJECTS = [
   {
     id: "p-co2-harvester",
     title: "CO₂ Harvester",
+    year: "2024",
     type: "E",
     summary: "A system to harvest potassium bicarbonate from KOH–CO₂ reactions, built at the Sinton Lab.",
     points: [
@@ -90,6 +109,7 @@ const PROJECTS = [
   {
     id: "p-songbook",
     title: "SongBook App",
+    year: "2023",
     type: "P",
     summary: "An offline Android app with a library of more than 1,000 songs and chords.",
     points: [
@@ -100,20 +120,9 @@ const PROJECTS = [
     images: ["2023/06/Screenshot_20230606_054400.webp", "2023/06/Screenshot_20230606_054617.webp", "2023/06/Screenshot_20230606_054531.webp", "2023/06/Screenshot_20230606_054455.webp"],
   },
   {
-    id: "p-hovercraft",
-    title: "Hovercraft Drag Racer",
-    type: "A",
-    summary: "A supercapacitor-powered hovercraft built for a 20 ft drag race.",
-    points: [
-      "Batteries charge a supercapacitor array, and the output is boosted to 16 V for launch.",
-      "Fastest run was 2 s (median 6 s). The chassis is modular.",
-    ],
-    tools: ["Power electronics", "Rapid prototyping"],
-    images: ["2025/01/IMG_1318-1920x1440.webp", "2024/04/Screenshot-2024-04-22-132735.webp", "2025/01/IMG_1330-1920x1440.webp"],
-  },
-  {
     id: "p-gokart",
     title: "Four-Stroke Go-Kart",
+    year: "2018",
     type: "P",
     summary: "A go-kart I built from scratch in summer 2018.",
     points: [
@@ -126,6 +135,7 @@ const PROJECTS = [
   {
     id: "p-adder",
     title: "Mechanical Adder with Novel Reset",
+    year: "2020",
     type: "A",
     summary: "A four-digit mechanical adding machine designed and built in two weeks.",
     points: [
@@ -138,6 +148,7 @@ const PROJECTS = [
   {
     id: "p-elastic",
     title: "Elastic-Powered Acrylic Car",
+    year: "2018",
     type: "A",
     summary: "A rubber-band-powered car that set the fastest drag time in the class.",
     points: [
@@ -151,6 +162,7 @@ const PROJECTS = [
   {
     id: "p-quad",
     title: "3D-Printed Quadcopter",
+    year: "2018–2021",
     type: "P",
     summary: "A high-performance quadcopter built for acrobatics and videography.",
     points: ["Custom power and control electronics, a 3D-printed chassis and hand-tuned PID loops."],
@@ -160,6 +172,7 @@ const PROJECTS = [
   {
     id: "p-fpv",
     title: "Long-Range FPV UAV",
+    year: "2021",
     type: "P",
     wip: true,
     summary: "A fixed-wing FPV aircraft built for range.",
@@ -170,6 +183,7 @@ const PROJECTS = [
   {
     id: "p-turret",
     title: "Turret Camera Emergency Protection",
+    year: "2019",
     type: "E",
     summary: "A retract-and-enclose mechanism for surveillance turret cameras, designed in 48 hours.",
     points: ["Designed for a 48-hour design competition. It's a 1-DOF mechanism, validated with CFD and presented with renders."],
@@ -179,6 +193,7 @@ const PROJECTS = [
   {
     id: "p-cart",
     title: "Electric Drive Cart Powertrain",
+    year: "2021",
     type: "A",
     summary: "Powertrain design for an electric cart, including the analysis behind it.",
     points: [
@@ -191,6 +206,7 @@ const PROJECTS = [
   {
     id: "p-metronome-line",
     title: "Line-Level Metronome",
+    year: "2021",
     type: "P",
     summary: "A device that mixes a click track into a musician's monitor signal during live performance.",
     points: ["Went from a breadboard prototype to a compact final enclosure."],
@@ -200,6 +216,7 @@ const PROJECTS = [
   {
     id: "p-snare",
     title: "Snare Metronome",
+    year: "2022",
     type: "P",
     summary: "Drum-stroke sensors that send hits to a phone, which estimates the tempo.",
     points: ["The phone uses autocorrelation to estimate the drummer's tempo in real time."],
@@ -209,6 +226,7 @@ const PROJECTS = [
   {
     id: "p-cad",
     title: "F1 & Supercar Surface Modelling",
+    year: "2017–2018",
     type: "P",
     summary: "My first-year CAD project: an F1 car and a supercar modelled in Fusion 360.",
     points: ["Used NURBS surfacing and basic CFD to refine drag and downforce."],
@@ -227,6 +245,7 @@ const PROJECTS = [
   {
     id: "p-overmold",
     title: "Composite Overmolding of 3D-Printed Cores",
+    year: "2021",
     type: "P",
     wip: true,
     summary: "FDM cores overmolded with fibre composite, starting with a go-kart rear wing.",
@@ -237,6 +256,7 @@ const PROJECTS = [
   {
     id: "p-forms",
     title: "3D-Printed Forms for Composites",
+    year: "2021",
     type: "E",
     wip: true,
     summary: "Testing whether FDM molds can make small batches of high-performance composite parts affordable.",

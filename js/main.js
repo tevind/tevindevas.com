@@ -41,6 +41,7 @@
 
   const TYPE_LABEL = { A: "Academic", E: "Team & research", P: "Personal" };
   const src = (p) => (/^https?:|^\//.test(p) ? p : IMG + p);
+  const metaLine = (p) => [TYPE_LABEL[p.type], p.year].filter(Boolean).join(" · ");
 
   // ---------- Featured projects ----------
   const featured = $("#featured");
@@ -50,7 +51,7 @@
         <div class="feature__media media">
           ${p.images[0] ? `<img loading="lazy" src="${src(p.images[0])}" alt="${esc(p.title)}">` : ""}
         </div>
-        <p class="meta">${TYPE_LABEL[p.type]}</p>
+        <p class="meta">${esc(metaLine(p))}</p>
         <h3>${esc(p.title)}</h3>
         <p>${esc(p.summary)}</p>
       </button>`).join("");
@@ -67,7 +68,7 @@
         </div>
         <div class="card__body">
           <h3>${esc(p.title)}</h3>
-          <p class="meta">${TYPE_LABEL[p.type]}${p.wip ? ' · <span class="wip">In progress</span>' : ""}</p>
+          <p class="meta">${esc(metaLine(p))}${p.wip ? ' · <span class="wip">In progress</span>' : ""}</p>
         </div>
       </button>`).join("");
 
@@ -90,7 +91,7 @@
     const p = PROJECTS.find((x) => x.id === id);
     if (!p || !modal) return;
     $("#modal-title").textContent = p.title;
-    $("#modal-meta").innerHTML = `${TYPE_LABEL[p.type]}${p.wip ? " · In progress" : ""}${p.tools ? " · " + p.tools.map(esc).join(" · ") : ""}`;
+    $("#modal-meta").innerHTML = `${esc(metaLine(p))}${p.wip ? " · In progress" : ""}${p.tools ? " · " + p.tools.map(esc).join(" · ") : ""}`;
     const stats = $("#modal-stats");
     if (stats) stats.innerHTML = (p.stats || []).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
     $("#modal-points").innerHTML = [p.summary, ...p.points].map((t) => `<li>${esc(t)}</li>`).join("");
