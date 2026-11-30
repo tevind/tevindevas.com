@@ -236,6 +236,7 @@ const PROJECTS = [
   {
     id: "p-leaf",
     title: "Multifunction Leaf Management Device",
+    year: "2016",
     type: "A",
     summary: "A single machine that mows, mulches, blows and collects leaves.",
     points: ["Uses a multi-stage design that collects leaves to turn into mulch."],
@@ -252,17 +253,6 @@ const PROJECTS = [
     points: ["Preliminary CFD on the wing is done."],
     tools: ["Composites", "FDM", "CFD"],
     images: ["2021/08/CFD.webp"],
-  },
-  {
-    id: "p-forms",
-    title: "3D-Printed Forms for Composites",
-    year: "2021",
-    type: "E",
-    wip: true,
-    summary: "Testing whether FDM molds can make small batches of high-performance composite parts affordable.",
-    points: ["The main challenges are dimensional accuracy and surface finish."],
-    tools: ["Composites", "FDM"],
-    images: [],
   },
 ];
 
