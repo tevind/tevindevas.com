@@ -141,11 +141,14 @@
         const col = cols.reduce((a, b) => (b.h < a.h ? b : a));
         col.h += 1 / (it.r || 1.4);
         const alt = it.alt || it.caption || "";
+        // Optional pre-sized versions (name-640.webp etc.) so the browser doesn't shrink the full file
+        const sized = (w) => src(it.src).replace(/\.webp$/, `-${w}.webp`);
+        const srcset = it.sizes ? ` srcset="${it.sizes.map((w) => `${sized(w)} ${w}w`).join(", ")}" sizes="(min-width: 900px) 360px, 50vw"` : "";
         col.html.push(`
           <figure class="photo">
             <button class="photo__btn media" data-full="${src(it.src)}" data-caption="${esc(it.caption || "")}"
                     style="aspect-ratio:${it.r || "auto"}">
-              <img loading="lazy" src="${src(it.src)}" alt="${esc(alt)}">
+              <img loading="lazy" src="${it.sizes ? sized(it.sizes[1] || it.sizes[0]) : src(it.src)}"${srcset} alt="${esc(alt)}">
             </button>
             ${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ""}
           </figure>`);

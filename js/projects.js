@@ -261,7 +261,7 @@ const PROJECTS = [
 // `r` = width / height (used to balance the columns before images load).
 // `caption` shows in the lightbox; `alt` is for screen readers.
 const GALLERY = [
-  { src: "photos/jt_dawn_tree_boulder.webp", r: 1.529, caption: "Star trails, Joshua Tree" },
+  { src: "photos/jt_dawn_tree_boulder.webp", r: 1.529, sizes: [400, 800, 1200, 1600], caption: "Star trails, Joshua Tree" },
   { src: "2024/12/IMG_2457-21-1920x2560.webp", r: 0.75, alt: "Pencil drawing of an elephant" },
   { src: "photos/dsc08467.webp", r: 1.5, caption: "Desert sunset" },
   { src: "photos/telescope.webp", r: 1.333, caption: "Radio telescope at golden hour" },
