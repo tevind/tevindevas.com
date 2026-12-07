@@ -57,7 +57,8 @@ jagged, shimmering stars. Make them with a linear-light (gamma-correct) downscal
 
 ## Private files
 
-Full-size originals and the résumé are kept outside the repo, in `C:\Users\tevin\Website-originals`.
+Full-size originals, the résumé and the old WordPress export (`_wordpress-backup`) are kept outside the repo,
+in `C:\Users\tevin\Website-originals`.
 As a safety net, any `.png`, `.jpg`, `.tif`, `.docx` or `.pdf` dropped in the site root is still git-ignored,
 so it never gets published.
 
