@@ -14,6 +14,14 @@
     if (a.hasAttribute("data-m-show")) a.textContent = addr;
   });
 
+  // ---------- Analytics: count email and LinkedIn clicks as "contact_click" (live site only) ----------
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (!a || typeof window.gtag !== "function" || !location.hostname.endsWith("tevindevas.com")) return;
+    const method = a.protocol === "mailto:" ? "email" : /(^|\.)linkedin\.com$/.test(a.hostname) ? "linkedin" : "";
+    if (method) window.gtag("event", "contact_click", { contact_method: method });
+  });
+
   // ---------- Image fade-in (images inside .media) ----------
   document.documentElement.classList.add("fade");
   const markLoaded = (img) => img.classList.add("is-loaded");
