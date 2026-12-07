@@ -99,7 +99,6 @@ code { font-size: .85em; color: var(--ink-3); }
 /* ---------- Home hero ---------- */
 .hero { padding: 128px 0 96px; }
 .hero h1 { font-size: clamp(44px, 6.4vw, 76px); letter-spacing: -0.035em; margin-bottom: 12px; }
-.hero__role { font-size: 21px; color: var(--ink-2); margin-bottom: 28px; }
 
 .facts { margin: 72px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 32px; border-top: 1px solid var(--line); }
 .facts > div { padding-top: 20px; }
