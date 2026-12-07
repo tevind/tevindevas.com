@@ -57,8 +57,9 @@ jagged, shimmering stars. Make them with a linear-light (gamma-correct) downscal
 
 ## Private files
 
-Full-size originals (`.png`, `.jpg`, `.tif`) and documents (`.docx`, `.pdf`) in the site root are git-ignored,
-so they never get published. The résumé lives there and stays private.
+Full-size originals and the résumé are kept outside the repo, in `C:\Users\tevin\Website-originals`.
+As a safety net, any `.png`, `.jpg`, `.tif`, `.docx` or `.pdf` dropped in the site root is still git-ignored,
+so it never gets published.
 
 ## Email address
 
