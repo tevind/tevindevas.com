@@ -177,7 +177,7 @@ code { font-size: .85em; color: var(--ink-3); }
 .edu__card h3 { font-size: 20px; }
 .edu__org { color: var(--ink-2); margin: 4px 0 16px; }
 .edu__gpa { font-size: 16px; margin-bottom: 8px; }
-.edu__gpa span { color: var(--ink-3); margin-right: 8px; }
+.edu__gpa span, .edu__note span { color: var(--ink-3); margin-right: 8px; }
 .edu__note { color: var(--ink-2); font-size: 16px; }
 @media (max-width: 760px) { .edu { grid-template-columns: 1fr; gap: 40px; } }
 
