@@ -179,21 +179,9 @@ code { font-size: .85em; color: var(--ink-3); }
 .job h3 { font-size: 20px; }
 .job__org { color: var(--ink-2); margin-top: 4px; font-size: 16.5px; }
 .job ul { margin: 16px 0 0; padding-left: 18px; color: var(--ink-2); max-width: var(--prose); font-size: 16.5px; }
-.job ul { list-style: disc; }
-.job li { margin: 8px 0; padding-left: 4px; }
-.job li::marker { color: var(--ink-3); font-size: .85em; }
-.job li strong { color: var(--ink); font-weight: 500; }
+.job li { margin: 8px 0; }
+.job li::marker { color: var(--ink-3); }
 
-/* Bento strip of headline numbers above the timeline */
-.impact { list-style: none; margin: 0 0 56px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.impact li {
-  display: flex; flex-direction: column; gap: 2px; padding: 20px 22px 22px;
-  background: var(--tile); border: 1px solid var(--edge); border-radius: 12px; box-shadow: var(--spec);
-}
-.impact__num { font-size: clamp(30px, 3.4vw, 40px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.impact__label { font-size: 15.5px; font-weight: 500; margin-top: 6px; }
-.impact__src { font-size: 13.5px; color: var(--ink-3); line-height: 1.45; }
-@media (max-width: 760px) { .impact { grid-template-columns: 1fr; margin-bottom: 40px; } .impact li { padding: 16px 18px 18px; } }
 @media (max-width: 760px) { .job { grid-template-columns: 1fr; gap: 6px; } }
 
 /* ---------- Work: publications & patents ---------- */
@@ -293,7 +281,7 @@ code { font-size: .85em; color: var(--ink-3); }
 .gallery { display: flex; gap: 8px; align-items: flex-start; }
 .gallery__col { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .photo { margin: 0; }
-.photo__btn { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #141416; cursor: zoom-in; overflow: hidden; }
+.photo__btn { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 12px; background: #141416; cursor: zoom-in; overflow: hidden; isolation: isolate; }
 .photo__btn img { width: 100%; height: auto; transition: opacity .6s ease, transform 400ms var(--spring); }
 .photo__btn:hover img { transform: scale(1.025); }
 .photo figcaption { display: none; }
@@ -374,7 +362,7 @@ dialog::backdrop {
 
 .lightbox { max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; }
 .lightbox[open] { display: grid; place-items: center; }
-.lightbox img { max-width: 94vw; max-height: 86vh; object-fit: contain; }
+.lightbox img { max-width: 94vw; max-height: 86vh; object-fit: contain; border-radius: 12px; }
 .lightbox .modal__close { top: 20px; right: 20px; position: fixed; }
 .lightbox__fig { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .lightbox__fig figcaption { color: var(--ink-2); font-size: 15px; }
