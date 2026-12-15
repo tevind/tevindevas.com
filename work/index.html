@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.tevindevas.com/work/">
   <meta property="og:image" content="https://www.tevindevas.com/assets/img/photos/optimus.webp">
-  <meta name="theme-color" content="#0a0a0b">
+  <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,11 +53,11 @@
           hardware and haptic robotics R&amp;D in Toronto.
         </p>
         <nav class="jump" aria-label="On this page">
-          <a href="#experience">Experience</a>
-          <a href="#publications">Publications &amp; Patents</a>
-          <a href="#skills">Skills</a>
-          <a href="#education">Education</a>
-          <a href="https://www.linkedin.com/in/tevin-devasagayam" rel="me">LinkedIn ↗</a>
+          <a class="jump__pill" href="#experience">Experience <span aria-hidden="true">↓</span></a>
+          <a class="jump__pill" href="#publications">Publications &amp; Patents <span aria-hidden="true">↓</span></a>
+          <a class="jump__pill" href="#skills">Skills <span aria-hidden="true">↓</span></a>
+          <a class="jump__pill" href="#education">Education <span aria-hidden="true">↓</span></a>
+          <a class="jump__ext" href="https://www.linkedin.com/in/tevin-devasagayam" rel="me">LinkedIn ↗</a>
         </nav>
       </div>
     </header>
@@ -67,6 +67,12 @@
       <div class="wrap">
         <h2 class="section__title">Experience</h2>
 
+        <ul class="impact" aria-label="Highlights">
+          <li><span class="impact__num">−65%</span><span class="impact__label">Harness Count</span><span class="impact__src">Tesla Optimus subsystem re-architecture</span></li>
+          <li><span class="impact__num">−85%</span><span class="impact__label">Connector Count</span><span class="impact__src">Tesla Optimus subsystem re-architecture</span></li>
+          <li><span class="impact__num">3×</span><span class="impact__label">CO₂ Capture Flux</span><span class="impact__src">vs. conventional contactors, E-Quester</span></li>
+        </ul>
+
         <ol class="timeline">
           <li class="job">
             <div class="job__when">Apr 2025 – Present</div>
@@ -74,13 +80,13 @@
               <h3>Robotics Mechanical Design Engineer</h3>
               <p class="job__org">Tesla, Optimus</p>
               <ul>
-                <li>Led electromechanical distribution architecture and integration studies for a next-generation humanoid robot platform.</li>
-                <li>Re-architected subsystems for high-volume manufacturing, cutting harness count by 65%, cutting connector count by 85%, and eliminating fasteners.</li>
-                <li>Owned end-to-end design of harnesses and dynamic interconnects carrying power and signal across rotating joints, using automatable, serviceable injection-molded and stamped parts.</li>
-                <li>Developed six assemblies and 50+ components from scratch.</li>
-                <li>Partnered with supplier industrialization engineers and global Tier-1 suppliers to scale production and root-cause electromechanical issues during bring-up.</li>
-                <li>Ran reliability studies, including rainflow analysis against defined mission profiles.</li>
-                <li>Served as sole mechanical owner for all system-wide static flex circuits (FPCs), generating mechanical component outlines and co-developing layout and routing with electrical engineers.</li>
+                <li><strong>Electromechanical Architecture:</strong> Led electromechanical distribution architecture and integration studies for a next-generation humanoid robot platform.</li>
+                <li><strong>High-Volume DFM:</strong> Re-architected subsystems for high-volume manufacturing, cutting harness count by 65%, cutting connector count by 85%, and eliminating fasteners.</li>
+                <li><strong>Dynamic Interconnects:</strong> Owned end-to-end design of harnesses and dynamic interconnects carrying power and signal across rotating joints, using automatable, serviceable injection-molded and stamped parts.</li>
+                <li><strong>Clean-Sheet Design:</strong> Developed six assemblies and 50+ components from scratch.</li>
+                <li><strong>Supplier Industrialization:</strong> Partnered with supplier industrialization engineers and global Tier-1 suppliers to scale production and root-cause electromechanical issues during bring-up.</li>
+                <li><strong>Reliability:</strong> Ran reliability studies, including rainflow analysis against defined mission profiles.</li>
+                <li><strong>Flex Circuits:</strong> Served as sole mechanical owner for all system-wide static flex circuits (FPCs), generating mechanical component outlines and co-developing layout and routing with electrical engineers.</li>
               </ul>
             </div>
           </li>
@@ -203,14 +209,14 @@
       <div class="wrap">
         <h2 class="section__title">Education</h2>
         <div class="edu">
-          <article class="edu__card">
+          <article class="edu__card surface">
             <p class="edu__when">Sep 2023 – Aug 2024</p>
             <h3>M.Eng., Mechanical Engineering</h3>
             <p class="edu__org">University of Toronto</p>
             <p class="edu__gpa"><span>GPA</span> 3.94 / 4.0</p>
             <p class="edu__note"><span>Coursework</span> Energy infrastructure, nuclear reactor theory and thermo-mechanical design, and applied thermal management.</p>
           </article>
-          <article class="edu__card">
+          <article class="edu__card surface">
             <p class="edu__when">Sep 2016 – Apr 2021</p>
             <h3>B.Eng., Mechanical Engineering</h3>
             <p class="edu__org">Toronto Metropolitan University (formerly Ryerson)</p>

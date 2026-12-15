@@ -58,18 +58,28 @@
   const TYPE_LABEL = { A: "Academic", E: "Team & research", P: "Personal" };
   const src = (p) => (/^https?:|^\//.test(p) ? p : IMG + p);
   const metaLine = (p) => [TYPE_LABEL[p.type], p.year].filter(Boolean).join(" · ");
+  // Projects without photos get a quiet blueprint-style tile instead of an empty box
+  const PLACEHOLDER = `<div class="card__placeholder" aria-hidden="true">
+      <svg viewBox="0 0 120 40" width="96" height="32" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="16" cy="20" r="10"/><circle cx="60" cy="20" r="10"/><circle cx="104" cy="20" r="10"/>
+        <path d="M26 17h24M26 23h24M70 17h24M70 23h24"/>
+      </svg>
+      <span>No photos yet</span>
+    </div>`;
 
   // ---------- Featured projects ----------
   const featured = $("#featured");
   if (featured) {
     featured.innerHTML = PROJECTS.filter((p) => p.featured).map((p) => `
-      <button class="feature" id="${p.id}" data-open="${p.id}">
+      <button class="feature surface" id="${p.id}" data-open="${p.id}">
         <div class="feature__media media">
-          ${p.images[0] ? `<img loading="lazy" src="${src(p.images[0])}" alt="${esc(p.title)}">` : ""}
+          ${p.images[0] ? `<img loading="lazy" src="${src(p.images[0])}" alt="${esc(p.title)}">` : PLACEHOLDER}
         </div>
-        <p class="meta">${esc(metaLine(p))}</p>
-        <h3>${esc(p.title)}</h3>
-        <p>${esc(p.summary)}</p>
+        <div class="feature__body">
+          <h3>${esc(p.title)}</h3>
+          <p class="meta">${esc(metaLine(p))}</p>
+          <p>${esc(p.summary)}</p>
+        </div>
       </button>`).join("");
   }
 
@@ -78,9 +88,9 @@
   if (grid) {
     const rest = PROJECTS.filter((p) => !p.featured);
     grid.innerHTML = rest.map((p) => `
-      <button class="card" id="${p.id}" data-type="${p.type}" data-open="${p.id}">
+      <button class="card surface" id="${p.id}" data-type="${p.type}" data-open="${p.id}">
         <div class="card__media media">
-          ${p.images[0] ? `<img loading="lazy" src="${src(p.images[0])}" alt="">` : `<div class="card__placeholder" aria-hidden="true">No photos yet</div>`}
+          ${p.images[0] ? `<img loading="lazy" src="${src(p.images[0])}" alt="">` : PLACEHOLDER}
         </div>
         <div class="card__body">
           <h3>${esc(p.title)}</h3>
@@ -88,17 +98,35 @@
         </div>
       </button>`).join("");
 
+    // Segmented control: a pill slides under the active filter
     const chips = $$(".chip");
+    const thumb = $(".seg__thumb");
+    const moveThumb = (instant) => {
+      const c = $(".chip.is-active");
+      if (!thumb || !c) return;
+      if (instant) thumb.style.transition = "none";
+      thumb.style.width = c.offsetWidth + "px";
+      thumb.style.transform = `translateX(${c.offsetLeft}px)`;
+      if (instant) { thumb.offsetWidth; thumb.style.transition = ""; }
+    };
     chips.forEach((c) => {
       const f = c.dataset.filter;
       $(".count", c).textContent = f === "all" ? rest.length : rest.filter((p) => p.type === f).length;
       c.addEventListener("click", () => {
-        chips.forEach((x) => x.classList.toggle("is-active", x === c));
+        chips.forEach((x) => {
+          x.classList.toggle("is-active", x === c);
+          x.setAttribute("aria-pressed", String(x === c));
+        });
+        moveThumb();
+        c.scrollIntoView({ block: "nearest", inline: "nearest" });
         $$(".card", grid).forEach((card) => {
           card.hidden = !(f === "all" || card.dataset.type === f);
         });
       });
     });
+    moveThumb(true);
+    document.fonts?.ready.then(() => moveThumb(true));
+    window.addEventListener("resize", () => moveThumb(true));
   }
 
   // ---------- Project modal ----------
@@ -149,14 +177,16 @@
         const col = cols.reduce((a, b) => (b.h < a.h ? b : a));
         col.h += 1 / (it.r || 1.4);
         const alt = it.alt || it.caption || "";
+        const hover = it.caption || it.alt || "";
         // Optional pre-sized versions (name-640.webp etc.) so the browser doesn't shrink the full file
         const sized = (w) => src(it.src).replace(/\.webp$/, `-${w}.webp`);
         const srcset = it.sizes ? ` srcset="${it.sizes.map((w) => `${sized(w)} ${w}w`).join(", ")}" sizes="(min-width: 900px) 360px, 50vw"` : "";
         col.html.push(`
           <figure class="photo">
-            <button class="photo__btn media" data-full="${src(it.src)}" data-caption="${esc(it.caption || "")}"
+            <button class="photo__btn media${it.paper ? " is-paper" : ""}" data-full="${src(it.src)}" data-caption="${esc(it.caption || "")}"${it.paper ? " data-paper" : ""}
                     style="aspect-ratio:${it.r || "auto"}">
               <img loading="lazy" src="${it.sizes ? sized(it.sizes[1] || it.sizes[0]) : src(it.src)}"${srcset} alt="${esc(alt)}">
+              ${hover ? `<span class="photo__cap" aria-hidden="true">${esc(hover)}</span>` : ""}
             </button>
             ${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ""}
           </figure>`);
@@ -178,6 +208,7 @@
       if (!t) return;
       lbImg.src = t.dataset.full;
       lbImg.alt = $("img", t)?.alt || "";
+      lbImg.classList.toggle("is-paper", t.hasAttribute("data-paper"));
       if (lbCap) lbCap.textContent = t.dataset.caption || "";
       lightbox.showModal();
     });
