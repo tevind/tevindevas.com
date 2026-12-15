@@ -181,6 +181,7 @@ code { font-size: .85em; color: var(--ink-3); }
 .job ul { margin: 16px 0 0; padding-left: 18px; color: var(--ink-2); max-width: var(--prose); font-size: 16.5px; }
 .job li { margin: 8px 0; }
 .job li::marker { color: var(--ink-3); }
+.job li strong { color: var(--ink); font-weight: 500; }
 
 @media (max-width: 760px) { .job { grid-template-columns: 1fr; gap: 6px; } }
 
